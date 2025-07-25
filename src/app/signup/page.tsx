@@ -39,7 +39,7 @@ export default function SignupPage() {
     useEffect(() => {
         if (state?.userId) {
           toast({ title: 'Success', description: 'Account created successfully!' });
-          router.push('/profile');
+          router.push('/');
         }
         if (state?.error) {
             toast({ variant: 'destructive', title: 'Error', description: state.error });

@@ -31,7 +31,7 @@ export default function LoginPage() {
   useEffect(() => {
     if (state?.userId) {
       toast({ title: 'Success', description: 'Logged in successfully!' });
-      router.push('/profile');
+      router.push('/');
     }
     if (state?.error) {
       toast({ variant: 'destructive', title: 'Error', description: state.error });

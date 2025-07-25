@@ -19,6 +19,8 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
       setUser(user);
       if (!user && !['/login', '/signup'].includes(pathname)) {
         router.push('/login');
+      } else if (user && ['/login', '/signup'].includes(pathname)) {
+        router.push('/');
       }
     });
 
