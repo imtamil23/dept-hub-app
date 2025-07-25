@@ -12,6 +12,7 @@ import {
   LogIn,
   UserPlus,
   User,
+  Bot,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,6 +39,7 @@ const navItems = [
 const aiTools = [
   { href: '/achievements', label: 'Achievements', icon: Trophy },
   { href: '/reports', label: 'Reports', icon: FileText },
+  { href: '/chatbot', label: 'Chatbot', icon: Bot },
 ];
 
 const authTools = [
