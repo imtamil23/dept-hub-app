@@ -46,7 +46,7 @@ export function AppSidebar() {
       <SidebarHeader className="p-4 hidden md:flex">
         <Link href="/" className="flex items-center gap-3">
           <Sparkles className="text-primary" size={32} />
-          <h1 className="text-2xl font-headline font-bold text-primary-foreground group-data-[state=collapsed]:hidden">
+          <h1 className="text-2xl font-headline font-bold text-primary-foreground group-data-[state=expanded]:block hidden">
             DeptHub
           </h1>
         </Link>
@@ -62,14 +62,14 @@ export function AppSidebar() {
               >
                 <Link href={item.href}>
                   <item.icon />
-                  <span>{item.label}</span>
+                  <span className="group-data-[state=expanded]:block hidden">{item.label}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
         <Separator className="my-4" />
-        <p className="px-4 py-2 text-xs text-muted-foreground group-data-[state=collapsed]:hidden">
+        <p className="px-4 py-2 text-xs text-muted-foreground group-data-[state=expanded]:block hidden">
           AI Tools
         </p>
         <SidebarMenu>
@@ -82,7 +82,7 @@ export function AppSidebar() {
                 >
                   <Link href={item.href}>
                     <item.icon />
-                    <span>{item.label}</span>
+                    <span className="group-data-[state=expanded]:block hidden">{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
@@ -96,7 +96,7 @@ export function AppSidebar() {
                 <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="person avatar" alt="User" />
                 <AvatarFallback>U</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col group-data-[state=collapsed]:hidden">
+            <div className="flex-col group-data-[state=expanded]:flex hidden">
                 <p className="text-sm font-medium text-sidebar-foreground">Alex Doe</p>
                 <p className="text-xs text-muted-foreground">View Profile</p>
             </div>
