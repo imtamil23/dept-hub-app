@@ -17,6 +17,12 @@ const SuggestAchievementsInputSchema = z.object({
     .describe(
       'The text from which to extract achievements, this could be personal notes or a blog post.'
     ),
+  photoDataUri: z
+    .string()
+    .optional()
+    .describe(
+      "An optional photo of the achievement, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
 });
 export type SuggestAchievementsInput = z.infer<typeof SuggestAchievementsInputSchema>;
 
@@ -37,9 +43,14 @@ const prompt = ai.definePrompt({
   output: {schema: SuggestAchievementsOutputSchema},
   prompt: `You are an AI assistant helping students extract achievements from their notes or blog posts.
 
-  Analyze the following text and identify potential achievements. Return them as a list of strings.
+  Analyze the following text and optional photo to identify potential achievements. Return them as a list of strings.
 
   Text: {{{text}}}
+
+  {{#if photoDataUri}}
+  Photo:
+  {{media url=photoDataUri}}
+  {{/if}}
 
   Achievements:`,
 });

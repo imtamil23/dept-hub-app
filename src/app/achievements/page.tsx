@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { suggest } from './actions';
-import { Lightbulb, Loader2, Trophy } from 'lucide-react';
+import { Lightbulb, Loader2, Trophy, Upload } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -46,19 +48,29 @@ export default function AchievementsPage() {
                 <CardHeader>
                 <CardTitle className="font-headline">Extract Your Wins</CardTitle>
                 <CardDescription>
-                    Paste in your personal notes, a blog post, or a project summary. Our AI will analyze the text and suggest potential achievements for your resume or portfolio.
+                    Paste in your personal notes, a blog post, or a project summary. Upload an optional photo for more context. Our AI will analyze them and suggest potential achievements.
                 </CardDescription>
                 </CardHeader>
-                <CardContent>
-                <Textarea
-                    name="text"
-                    placeholder="e.g., I led a team of 4 to develop a mobile app for our capstone project. We used React Native and Firebase, and completed the project two weeks ahead of schedule, receiving an A grade."
-                    rows={8}
-                    required
-                />
-                {state?.error && (
-                  <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>
-                )}
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="text">Notes or Summary</Label>
+                    <Textarea
+                        id="text"
+                        name="text"
+                        placeholder="e.g., I led a team of 4 to develop a mobile app for our capstone project. We used React Native and Firebase, and completed the project two weeks ahead of schedule, receiving an A grade."
+                        rows={8}
+                        required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="photo">Achievement Photo (Optional)</Label>
+                    <div className="flex items-center gap-2">
+                        <Input id="photo" name="photo" type="file" accept="image/*" />
+                    </div>
+                  </div>
+                  {state?.error && (
+                    <p className="text-sm font-medium text-destructive mt-2">{state.error}</p>
+                  )}
                 </CardContent>
                 <CardFooter>
                   <SubmitButton />
