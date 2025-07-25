@@ -3,6 +3,7 @@ import './globals.css';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Toaster } from '@/components/ui/toaster';
+import AuthProvider from '@/components/auth-provider';
 
 export const metadata: Metadata = {
   title: 'DeptHub',
@@ -22,16 +23,18 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased h-full bg-background" suppressHydrationWarning>
-        <SidebarProvider>
-          <div className="flex">
-            <AppSidebar />
-            <SidebarInset className="flex-1">
-              <div className="min-h-screen">
-                {children}
-              </div>
-            </SidebarInset>
-          </div>
-        </SidebarProvider>
+        <AuthProvider>
+          <SidebarProvider>
+            <div className="flex">
+              <AppSidebar />
+              <SidebarInset className="flex-1">
+                <div className="min-h-screen">
+                  {children}
+                </div>
+              </SidebarInset>
+            </div>
+          </SidebarProvider>
+        </AuthProvider>
         <Toaster />
       </body>
     </html>

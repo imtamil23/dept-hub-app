@@ -1,15 +1,17 @@
 
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { login } from './actions';
 import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -23,6 +25,18 @@ function SubmitButton() {
 export default function LoginPage() {
   const initialState = {};
   const [state, dispatch] = useActionState(login, initialState);
+  const router = useRouter();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (state?.userId) {
+      toast({ title: 'Success', description: 'Logged in successfully!' });
+      router.push('/profile');
+    }
+    if (state?.error) {
+      toast({ variant: 'destructive', title: 'Error', description: state.error });
+    }
+  }, [state, router, toast]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
@@ -51,9 +65,6 @@ export default function LoginPage() {
               </div>
               <Input id="password" type="password" name="password" required />
             </div>
-            {state?.error && (
-                <p className="text-sm font-medium text-destructive">{state.error}</p>
-            )}
             <SubmitButton />
           </form>
           <div className="mt-4 text-center text-sm">

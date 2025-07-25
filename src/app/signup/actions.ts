@@ -2,6 +2,8 @@
 'use server';
 
 import { z } from 'zod';
+import { auth } from '@/lib/firebase';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 const schema = z.object({
     firstName: z.string().min(1, { message: 'First name is required.' }),
@@ -13,6 +15,7 @@ const schema = z.object({
 type State = {
   error?: string;
   message?: string;
+  userId?: string;
 };
 
 export async function signup(
@@ -28,9 +31,20 @@ export async function signup(
     };
   }
 
-  // In a real application, you would add your user creation logic here.
-  // For this prototype, we'll just simulate a successful sign up.
-  console.log('Signup attempt with:', validatedFields.data);
+  const { firstName, lastName, email, password } = validatedFields.data;
 
-  return { message: 'Account created successfully!' };
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(userCredential.user, {
+        displayName: `${firstName} ${lastName}`,
+    });
+    return { message: 'Account created successfully!', userId: userCredential.user.uid };
+  } catch (e: any) {
+    let error = 'An unexpected error occurred.';
+    if (e.code === 'auth/email-already-in-use') {
+        error = 'This email address is already in use.';
+    }
+    console.error(e);
+    return { error };
+  }
 }

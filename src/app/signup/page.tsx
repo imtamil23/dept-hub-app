@@ -2,8 +2,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -16,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { signup } from './actions';
 import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 
 function SubmitButton() {
@@ -31,6 +33,18 @@ function SubmitButton() {
 export default function SignupPage() {
     const initialState = {};
     const [state, dispatch] = useActionState(signup, initialState);
+    const router = useRouter();
+    const { toast } = useToast();
+
+    useEffect(() => {
+        if (state?.userId) {
+          toast({ title: 'Success', description: 'Account created successfully!' });
+          router.push('/profile');
+        }
+        if (state?.error) {
+            toast({ variant: 'destructive', title: 'Error', description: state.error });
+        }
+    }, [state, router, toast]);
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
@@ -67,9 +81,6 @@ export default function SignupPage() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" name="password" type="password" required />
             </div>
-            {state?.error && (
-                <p className="text-sm font-medium text-destructive">{state.error}</p>
-            )}
             <SubmitButton />
           </form>
           <div className="mt-4 text-center text-sm">

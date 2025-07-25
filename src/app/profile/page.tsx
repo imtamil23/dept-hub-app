@@ -1,3 +1,6 @@
+
+'use client';
+
 import { AppHeader } from '@/components/app-header';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -5,8 +8,34 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Pencil } from 'lucide-react';
+import { useAuth } from '@/components/auth-provider';
+import { useEffect, useState } from 'react';
 
 export default function ProfilePage() {
+    const { user } = useAuth();
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [initials, setInitials] = useState('');
+
+    useEffect(() => {
+        if (user?.displayName) {
+            const nameParts = user.displayName.split(' ');
+            const first = nameParts[0] || '';
+            const last = nameParts.slice(1).join(' ') || '';
+            setFirstName(first);
+            setLastName(last);
+            setInitials(`${first.charAt(0)}${last.charAt(0)}`);
+        }
+    }, [user]);
+
+  if (!user) {
+    return (
+        <div className="flex justify-center items-center h-screen">
+            <p>Loading...</p>
+        </div>
+    );
+  }
+
   return (
     <div className="flex flex-col h-full">
       <AppHeader
@@ -19,11 +48,11 @@ export default function ProfilePage() {
             <CardHeader>
               <div className="flex items-center gap-4">
                 <Avatar className="w-24 h-24 border-2 border-primary">
-                  <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="user smiling" />
-                  <AvatarFallback>JD</AvatarFallback>
+                  <AvatarImage src={user.photoURL || `https://placehold.co/100x100.png`} data-ai-hint="user smiling" />
+                  <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <CardTitle className="font-headline text-3xl">John Doe</CardTitle>
+                  <CardTitle className="font-headline text-3xl">{user.displayName}</CardTitle>
                   <CardDescription>Update your photo and personal details.</CardDescription>
                 </div>
                 <Button variant="outline" size="icon" className="ml-auto">
@@ -36,16 +65,16 @@ export default function ProfilePage() {
                <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="first-name">First Name</Label>
-                    <Input id="first-name" defaultValue="John" />
+                    <Input id="first-name" defaultValue={firstName} />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="last-name">Last Name</Label>
-                    <Input id="last-name" defaultValue="Doe" />
+                    <Input id="last-name" defaultValue={lastName} />
                   </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" defaultValue="john.doe@example.com" />
+                    <Input id="email" type="email" defaultValue={user.email || ''} readOnly />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="bio">Bio</Label>
