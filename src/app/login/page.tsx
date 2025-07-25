@@ -65,7 +65,12 @@ export default function LoginPage() {
               </div>
               <Input id="password" type="password" name="password" required />
             </div>
-            <SubmitButton />
+            <div className="flex gap-2">
+                <SubmitButton />
+                <Button variant="outline" className="w-full" asChild>
+                    <Link href="/">Go to Home</Link>
+                </Button>
+            </div>
           </form>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{' '}
