@@ -8,7 +8,7 @@ import {
   Trophy,
   FileText,
   BookOpen,
-  Sparkles,
+  School,
   LogIn,
   UserPlus,
   User,
@@ -60,7 +60,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4 hidden md:flex">
         <Link href="/" className="flex items-center gap-3">
-          <Sparkles className="text-primary" size={32} />
+          <School className="text-primary" size={32} />
           <h1 className="text-2xl font-headline font-bold text-primary-foreground group-data-[state=expanded]:block hidden">
             DeptHub
           </h1>
