@@ -11,6 +11,7 @@ import {
   Sparkles,
   LogIn,
   UserPlus,
+  User,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -40,6 +41,7 @@ const aiTools = [
 ];
 
 const authTools = [
+    { href: '/profile', label: 'Profile', icon: User },
     { href: '/login', label: 'Login', icon: LogIn },
     { href: '/signup', label: 'Sign Up', icon: UserPlus },
 ]
